@@ -2,6 +2,7 @@ const { stdin } = require("process");
 const readLine = require("readline").promises;
 const path = require("path");
 const { ensureTaskFile } = require("./utils");
+const { addTask } = require("./taskService");
 
 const FILE_NAME = "tasks.json";
 const TASK_FILE_PATH = path.join(__dirname, FILE_NAME);
@@ -28,11 +29,12 @@ const userInput = async (checked=false) => {
         // Use this condition so that the program doesn't always execute the check-file-existence function while the program is running.
         // Check if the "tasks.json" file exists; otherwise create the file before taking any user-input
         if (!checked) await ensureTaskFile(TASK_FILE_PATH, FILE_NAME);
-        
+
         const option = await rl.question("Enter your choice: ");
         switch (parseInt(option)) {
             case 1:
                 console.log("1. Add task func");
+                await addTask(TASK_FILE_PATH);
                 userInput(checked=true);
                 break;
             case 2:

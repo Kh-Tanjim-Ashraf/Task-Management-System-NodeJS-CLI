@@ -1,8 +1,8 @@
 const fs = require("fs").promises;
 
 // Create the "tasks.json" file
-const writeFile = async (fileName) => {
-    await fs.open(fileName, 'w');
+const createFile = async (fileName) => {
+    await fs.writeFile(fileName, '[]');
 };
 
 // Check if the "tasks.json" file exists; otherwise create the file before taking any user-input
@@ -12,7 +12,7 @@ exports.ensureTaskFile = async (filePath, fileName) => {
         console.log("File already exists");
     }
     catch (err) {
-        await writeFile(fileName);
+        await createFile(fileName);
         console.log("File created successfully");
     }
 };
