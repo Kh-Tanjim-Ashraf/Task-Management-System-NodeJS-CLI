@@ -40,10 +40,18 @@ exports.addTask = async (filePath, mainMenu) => {
         // console.log("JSON array length: ", parsedData.length);
         newItem = await addTaskUserInput(id=parsedData.length+1);
     }
-    
-    parsedData.push(newItem);
-    // Write the data back to the file
-    await fs.writeFile(filePath, JSON.stringify(parsedData));
+
+    // Check if duplicate value is trying to be inserted based on title & due date 
+    if (
+        parsedData.some(item => item.title === newItem.title) 
+        && parsedData.some(item => item.dueDate === newItem.dueDate)
+    ) {
+        console.log("This task already exists!");
+    } else {
+        parsedData.push(newItem);
+        // Write the data back to the file
+        await fs.writeFile(filePath, JSON.stringify(parsedData));
+    }
 
     // Back to program's main menu
     programGreet();

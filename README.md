@@ -22,4 +22,5 @@ This app will take user input through command-line interface. The data will be s
 4. ☑ The `addTask()` method is statically appending new data into the JSON file.
 5. Prompt the user to input a new task data in the following format:
 > Title -> Description -> Priority -> Due Date
-6. Input validations applied: Title
+6. ☑ Input validations applied: Title, Priority, Due Date (Partial)
+7. ☑ Prevent Duplicate Tasks if: Same Title AND Same Due Date already exists

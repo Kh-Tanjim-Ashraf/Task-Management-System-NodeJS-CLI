@@ -1,14 +1,9 @@
-const date = new Date(2026, 3, 18);
-console.log(date);
-console.log(date.getMonth() - 1);
+const arr = [...new Set([1, 2, 2, 3, 4, 4])];
+const newArr = [...new Set([1, 2, 2, 3, 4, 4])];
 
-// Step 4: get today's date (no time)
-const today = new Date();
-const todayOnly = new Date(
-  today.getFullYear(),
-  today.getMonth(),
-  today.getDate(),
-);
+console.log(arr);
 
-console.log("today's date:", todayOnly);
-console.log(date >= todayOnly);
+for (a of arr) {
+  console.log(a);
+  
+}
