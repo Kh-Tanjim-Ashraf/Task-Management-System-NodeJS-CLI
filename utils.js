@@ -14,6 +14,7 @@ exports.programGreet = () => {
   console.log(`${"=".repeat(34)}`);
 };
 
+
 // Create an interface object to take user input in CLI
 exports.rl = readLine.createInterface({
     input: stdin,
@@ -31,6 +32,27 @@ exports.titleValidation = async (rl) => {
                 continue; // Return back to the while-loop's condition evaluation if the title is empty, since it's true, it'll ask the user-input for title continuously till the title is not empty.
             }
             return title;
+        }
+    }
+    catch (err) {
+        console.log(err);
+    }
+};
+
+
+// Task Priority Validation
+exports.priorityValidation = async (rl) => {
+    try {
+        const priorities = ['low', 'medium', 'high'];
+        
+        while (true) {
+            const priority = await rl.question("Enter Priority (Low/Medium/High): ");
+
+            if (!priorities.includes(priority.trim().toLowerCase())) {
+                console.error("Priority must be valid (Low/Medium/High only)");
+                continue; // Same logic as above function titleValidation()
+            }
+            return priority;
         }
     }
     catch (err) {

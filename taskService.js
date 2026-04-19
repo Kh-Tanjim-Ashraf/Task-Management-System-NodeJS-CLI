@@ -1,13 +1,13 @@
 const fs = require("fs").promises;
-const { programGreet, rl, titleValidation } = require("./utils");
+const { programGreet, rl, titleValidation, priorityValidation } = require("./utils");
 
 // const newItem = {"a":1, "b":2};
 
 // User input function for adding a new task
 const addTaskUserInput = async (id) => {
     const title = await titleValidation(rl);
-    const desc = await rl.question("Enter Description: ")
-    const priority = await rl.question("Enter Priority (Low/Medium/High): ")
+    const desc = await rl.question("Enter Description: ");
+    const priority = await priorityValidation(rl);
     const dueDate = await rl.question("Enter Due Date (YYYY-MM-DD): ")
 
     const data = {
