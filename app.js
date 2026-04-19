@@ -1,5 +1,10 @@
 const { stdin } = require("process");
 const readLine = require("readline").promises;
+const path = require("path");
+const { ensureTaskFile } = require("./utils");
+
+const FILE_NAME = "tasks.json";
+const TASK_FILE_PATH = path.join(__dirname, FILE_NAME);
 
 // View program options into CLI
 console.log(`${'='.repeat(10)} TASK MANAGER ${'='.repeat(10)}`);
@@ -11,36 +16,40 @@ console.log("5. Delete Task");
 console.log("6. Exit");
 console.log(`${'='.repeat(34)}`);
 
-// Create an interface onject in CLI to take user input
+// Create an interface object in CLI to take user input
 const rl = readLine.createInterface({
     input: process.stdin,
     output: process.stdout
 });
 
 // Create an async-await to take user-input
-const userInput = async () => {
+const userInput = async (checked=false) => {
     try {
+        // Use this condition so that the program doesn't always execute the check-file-existence function while the program is running.
+        // Check if the "tasks.json" file exists; otherwise create the file before taking any user-input
+        if (!checked) await ensureTaskFile(TASK_FILE_PATH, FILE_NAME);
+        
         const option = await rl.question("Enter your choice: ");
         switch (parseInt(option)) {
             case 1:
                 console.log("1. Add task func");
-                userInput();
+                userInput(checked=true);
                 break;
             case 2:
                 console.log("2. View task func");
-                userInput();
+                userInput(checked=true);
                 break;
             case 3:
                 console.log("3. Search task func");
-                userInput();
+                userInput(checked=true);
                 break;
             case 4:
                 console.log("4. Update task func");
-                userInput();
+                userInput(checked=true);
                 break;
             case 5:
                 console.log("5. Delete task func");
-                userInput();
+                userInput(checked=true);
                 break;
             case 6:
                 console.log("6. Exit func");
@@ -48,7 +57,7 @@ const userInput = async () => {
                 break;
             default:
                 console.error("Invalid input");
-                userInput();
+                userInput(checked=true);
         }
     }
     catch (err) {
@@ -57,5 +66,3 @@ const userInput = async () => {
 }
 
 userInput();
-
-// console.log("Enter your choice: ");

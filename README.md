@@ -12,5 +12,5 @@ This app will take user input through command-line interface. The data will be s
 8. Search Task (Tricky Filtering)
 
 ### Project Development Flow
-1. Build a system that shows options in the CLI & can take user input from those options.
-2. While starting up the program check if **tasks.json** file exists in the directory, otherwise create the file & initiate a list of object that will be stored into that file.
+1. ☑ Build a system that shows options in the CLI & can take user input from those options.
+2. ☑ While starting up the program check if **tasks.json** file exists in the directory, otherwise create the file.
