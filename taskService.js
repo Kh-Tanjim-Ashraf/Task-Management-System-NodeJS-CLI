@@ -1,5 +1,5 @@
 const fs = require("fs").promises;
-const { programGreet, rl, titleValidation, priorityValidation } = require("./utils");
+const { programGreet, rl, titleValidation, priorityValidation, dueDateValidation } = require("./utils");
 
 // const newItem = {"a":1, "b":2};
 
@@ -8,7 +8,7 @@ const addTaskUserInput = async (id) => {
     const title = await titleValidation(rl);
     const desc = await rl.question("Enter Description: ");
     const priority = await priorityValidation(rl);
-    const dueDate = await rl.question("Enter Due Date (YYYY-MM-DD): ")
+    const dueDate = await dueDateValidation(rl);
 
     const data = {
         "id": id, 

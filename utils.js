@@ -59,3 +59,24 @@ exports.priorityValidation = async (rl) => {
         console.log(err);
     }
 };
+
+
+// Task Due Date Validation
+exports.dueDateValidation = async (rl) => {
+    try {
+        while (true) {
+            const dueDate = await rl.question("Enter Due Date (YYYY-MM-DD): ");
+
+            // Step 1: strict format check (YYYY-MM-DD)
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate.trim())) {
+                console.log("Due date must be in valid format (YYYY-MM-DD)");
+                continue;
+            }
+
+            return dueDate;
+        }
+    }
+    catch (err) {
+        console.log(err);
+    }
+};
