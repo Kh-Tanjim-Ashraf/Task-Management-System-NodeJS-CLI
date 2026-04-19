@@ -12,9 +12,4 @@ exports.addTask = async (filePath) => {
     parsedData.push(newItem);
     // Write the data back to the file
     await fs.writeFile(filePath, JSON.stringify(parsedData));
-
-    // for (d of parsedData) {
-    //     console.log(`File data: ${JSON.stringify(d)}`);
-    // }
-    // console.log(`Data Type: ${typeof(parsedData)}`);
 };

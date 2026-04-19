@@ -1,27 +1,14 @@
-const { stdin } = require("process");
-const readLine = require("readline").promises;
+// Import modules
 const path = require("path");
-const { ensureTaskFile } = require("./utils");
+const { ensureTaskFile } = require("./fileHandler");
 const { addTask } = require("./taskService");
+const { programGreet, rl } = require("./utils");
 
 const FILE_NAME = "tasks.json";
 const TASK_FILE_PATH = path.join(__dirname, FILE_NAME);
 
 // View program options into CLI
-console.log(`${'='.repeat(10)} TASK MANAGER ${'='.repeat(10)}`);
-console.log("1. Add Task");
-console.log("2. View Task");
-console.log("3. Search Task");
-console.log("4. Update Task Status");
-console.log("5. Delete Task");
-console.log("6. Exit");
-console.log(`${'='.repeat(34)}`);
-
-// Create an interface object in CLI to take user input
-const rl = readLine.createInterface({
-    input: process.stdin,
-    output: process.stdout
-});
+programGreet();
 
 // Create an async-await to take user-input
 const userInput = async (checked=false) => {
