@@ -9,10 +9,10 @@ const createFile = async (fileName) => {
 exports.ensureTaskFile = async (filePath, fileName) => {
     try {
         await fs.access(filePath);
-        console.log("File already exists");
+        // console.log("File already exists");
     }
     catch (err) {
         await createFile(fileName);
-        console.log("File created successfully");
+        // console.log("File created successfully");
     }
 };

@@ -21,7 +21,7 @@ const userInput = async (checked=false) => {
         switch (parseInt(option)) {
             case 1:
                 console.log("1. Add task func");
-                await addTask(TASK_FILE_PATH);
+                await addTask(TASK_FILE_PATH, userInput);
                 userInput(checked=true);
                 break;
             case 2:
