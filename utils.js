@@ -19,3 +19,21 @@ exports.rl = readLine.createInterface({
     input: stdin,
     output: stdout
 });
+
+
+// Task Title Validation
+exports.titleValidation = async (rl) => {
+    try {
+        while (true) {
+            const title = await rl.question("Enter Title: ");
+            if (title.trim().length < 1) {
+                console.error("Title cannot be empty");
+                continue; // Return back to the while-loop's condition evaluation if the title is empty, since it's true, it'll ask the user-input for title continuously till the title is not empty.
+            }
+            return title;
+        }
+    }
+    catch (err) {
+        console.log(err);
+    }
+};
