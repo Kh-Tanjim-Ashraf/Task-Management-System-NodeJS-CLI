@@ -1,7 +1,7 @@
 // Import modules
 const path = require("path");
 const { ensureTaskFile } = require("./fileHandler");
-const { addTask } = require("./taskService");
+const { addTask, viewTasks } = require("./taskService");
 const { programGreet, rl } = require("./utils");
 
 const FILE_NAME = "tasks.json";
@@ -26,6 +26,7 @@ const userInput = async (checked=false) => {
                 break;
             case 2:
                 console.log("2. View task func");
+                await viewTasks(TASK_FILE_PATH, userInput);
                 userInput(checked=true);
                 break;
             case 3:

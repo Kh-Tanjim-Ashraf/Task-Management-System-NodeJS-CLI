@@ -46,7 +46,7 @@ exports.addTask = async (filePath, mainMenu) => {
         parsedData.some(item => item.title === newItem.title) 
         && parsedData.some(item => item.dueDate === newItem.dueDate)
     ) {
-        console.log("This task already exists!");
+        console.log("Task with same title and due date already exists.");
     } else {
         parsedData.push(newItem);
         // Write the data back to the file
@@ -56,4 +56,45 @@ exports.addTask = async (filePath, mainMenu) => {
     // Back to program's main menu
     programGreet();
     mainMenu();
+};
+
+
+// Yield tasks in the terminal
+const yieldTasksToTerminal = (itemsArray, priority) => {
+    console.log(`${priority.toUpperCase()} PRIORITY`);
+    
+    // Step-1: Sort tasks of the given priority
+    const tasks = itemsArray.filter(items => items.priority.toLowerCase() === priority);
+    // Step-2: If such tasks exists of that priority then yield each task by iteratiion; otherwise yield "No task found!"
+    if (tasks.length > 0) {
+        for (let i=0; i<tasks.length; i++) {
+            // console.log(i+1, '.', tasks[i]);
+            console.log(`${i+1}. [${tasks[i].id}] ${tasks[i].title} | ${tasks[i].priority} | Due: ${tasks[i].dueDate}`);
+        }
+    } 
+    else {
+        console.log(`No ${priority} priority task found!`);
+    }
+};
+
+
+// View All The Tasks
+exports.viewTasks = async (filePath, mainMenu) => {
+    try {
+        const data = await fs.readFile(filePath, 'utf-8');
+        const taskItems = JSON.parse(data);
+
+        const priorities = ['low', 'medium', 'high'];
+
+        for (p of priorities) {
+            // Iterate the yielding function to yield tasks grouped by priority (High -> Medium -> Low)
+            yieldTasksToTerminal(taskItems, p);
+        }
+
+        programGreet();
+        mainMenu();
+    }
+    catch (err) {
+        console.error(err);
+    }
 };

@@ -1,7 +1,9 @@
 # Task-Management-System-NodeJS-CLI
+
 This app will take user input through command-line interface. The data will be stored/loaded into the a JSON file (tasks.json).
 
 ### Project Requirement
+
 1. Add New Task
 2. Prevent Duplicate Task to Insert
 3. View All Tasks
@@ -12,15 +14,18 @@ This app will take user input through command-line interface. The data will be s
 8. Search Task (Tricky Filtering)
 
 ### Project Development Flow
+
 1. ☑ Build a system that shows options in the CLI & can take user input from those options.
 2. ☑ While starting up the program check if **tasks.json** file exists in the directory, otherwise create the file. <br/>
-    2.1 ☑ Create the json file with the square-brackets in it, so that, when trying to create a new task, after parsing the json file, an empty list gets ready to be used for modification & written back to the json file. Instead of using the `fs.open()` method, this time I used the `fs.writeFile()` method.
-3. ☑ Before adding a new task into a json file, the correct approch is: 
-> Read -> Parse Json -> Modify -> Write
-<br/>
-<small>NB: Even if the parsed json file is empty, first load the file data in an array, then push the new data at the end of the list, finally write the modified data into the **tasks.json** file.</small>
+   2.1 ☑ Create the json file with the square-brackets in it, so that, when trying to create a new task, after parsing the json file, an empty list gets ready to be used for modification & written back to the json file. Instead of using the `fs.open()` method, this time I used the `fs.writeFile()` method.
+3. ☑ Before adding a new task into a json file, the correct approch is:
+   > Read -> Parse Json -> Modify -> Write
+   > <br/>
+   > <small>NB: Even if the parsed json file is empty, first load the file data in an array, then push the new data at the end of the list, finally write the modified data into the **tasks.json** file.</small>
 4. ☑ The `addTask()` method is statically appending new data into the JSON file.
-5. Prompt the user to input a new task data in the following format:
-> Title -> Description -> Priority -> Due Date
+5. ☑ Prompt the user to input a new task data in the following format:
+   > Title -> Description -> Priority -> Due Date
 6. ☑ Input validations applied: Title, Priority, Due Date (Partial)
-7. ☑ Prevent Duplicate Tasks if: Same Title AND Same Due Date already exists
+7. ☑ Prevent Duplicate Tasks if: Same Title AND Same Due Date already exists.
+8. ☑ View all tasks with proper numbering, formatted output.
+   8.1 ☑ Later, grouped tasks by Priority (High → Medium → Low).
