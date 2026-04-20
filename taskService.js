@@ -1,7 +1,6 @@
 const fs = require("fs").promises;
 const { programGreet, rl, titleValidation, priorityValidation, dueDateValidation } = require("./utils");
 
-// const newItem = {"a":1, "b":2};
 
 // User input function for adding a new task
 const addTaskUserInput = async (id) => {
@@ -77,7 +76,6 @@ const yieldTasksToTerminal = (itemsArray, priority) => {
     }
 };
 
-
 // View All The Tasks
 exports.viewTasks = async (filePath, mainMenu) => {
     try {
@@ -91,10 +89,53 @@ exports.viewTasks = async (filePath, mainMenu) => {
             yieldTasksToTerminal(taskItems, p);
         }
 
+        // Back to program's main menu
         programGreet();
         mainMenu();
     }
     catch (err) {
         console.error(err);
+    }
+};
+
+
+// Delet task by ID
+exports.deleteTask = async (filePath, mainMenu) => {
+    try {
+        const taskId = (await rl.question("Enter Task ID: ")).trim();
+        
+        // Delete Confirmation
+        const confirmation = (await rl.question("Are you sure? (y/n): ")).trim().toLowerCase();
+        
+        if (confirmation === 'yes' || confirmation === 'y') {
+            const data = await fs.readFile(filePath, 'utf-8');
+            const taskItems = JSON.parse(data);
+
+            // Delete the task from the list
+            const filteredItems = taskItems.filter(item => {
+                if (item.id == taskId.trim()) {
+                    console.log(item.id, typeof(item.id), item.title);
+                    return false;
+                }
+                return true;
+            });
+
+            if (taskItems.length == filteredItems.length) {
+                console.log(`No task found with id: ${taskId}`);
+            }
+
+            // Write the newly modified list into the JSON file
+            await fs.writeFile(filePath, JSON.stringify(filteredItems));
+        }
+        else {
+            console.log("Task delete cancelled!");
+        }
+
+        // Back to program's main menu
+        programGreet();
+        mainMenu();
+    }
+    catch (err) {
+        console.log(err);
     }
 };

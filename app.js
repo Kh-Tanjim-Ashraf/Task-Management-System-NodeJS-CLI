@@ -1,7 +1,7 @@
 // Import modules
 const path = require("path");
 const { ensureTaskFile } = require("./fileHandler");
-const { addTask, viewTasks } = require("./taskService");
+const { addTask, viewTasks, deleteTask } = require("./taskService");
 const { programGreet, rl } = require("./utils");
 
 const FILE_NAME = "tasks.json";
@@ -39,6 +39,7 @@ const userInput = async (checked=false) => {
                 break;
             case 5:
                 console.log("5. Delete task func");
+                await deleteTask(TASK_FILE_PATH, userInput);
                 userInput(checked=true);
                 break;
             case 6:

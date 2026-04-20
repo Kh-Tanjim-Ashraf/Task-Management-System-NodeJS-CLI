@@ -27,5 +27,6 @@ This app will take user input through command-line interface. The data will be s
    > Title -> Description -> Priority -> Due Date
 6. ☑ Input validations applied: Title, Priority, Due Date (Partial)
 7. ☑ Prevent Duplicate Tasks if: Same Title AND Same Due Date already exists.
-8. ☑ View all tasks with proper numbering, formatted output.
+8. ☑ View all tasks with proper numbering, formatted output. <br/>
    8.1 ☑ Later, grouped tasks by Priority (High → Medium → Low).
+9. Delete a task by using ID. Before deletion, prompt user for confirmation.
