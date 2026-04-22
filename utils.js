@@ -29,7 +29,7 @@ exports.titleValidation = async (rl) => {
             const title = await rl.question("Enter Title: ");
             if (title.trim().length < 1) {
                 console.error("Title cannot be empty");
-                continue; // Return back to the while-loop's condition evaluation if the title is empty, since it's true, it'll ask the user-input for title continuously till the title is not empty.
+                continue; // Return back to the while-loop's condition evaluation if the title is empty, since it's true, it'll ask the for title as user-input continuously till the title is not empty.
             }
             return title;
         }
@@ -53,6 +53,27 @@ exports.priorityValidation = async (rl) => {
                 continue; // Same logic as above function titleValidation()
             }
             return priority;
+        }
+    }
+    catch (err) {
+        console.log(err);
+    }
+};
+
+
+// Task Status Validation
+exports.statusValidation = async (rl) => {
+    try {
+        const status_options = ["pending", "in progress", "completed"];
+        
+        while (true) {
+            const status = (await rl.question("Enter Task Status (Pending/In Progress)/Completed): ")).trim();
+            // Catch the input which are not valid, so that the loop can return back to condition evaluation so that it can ask the user again to input a valid status string. 
+            if (!status_options.includes(status)) {
+                console.log("Invalid status! Please insert Pending/In Progress/Completed");
+                continue; 
+            }
+            return status;
         }
     }
     catch (err) {

@@ -1,5 +1,5 @@
 const fs = require("fs").promises;
-const { programGreet, rl, titleValidation, priorityValidation, dueDateValidation } = require("./utils");
+const { programGreet, rl, titleValidation, priorityValidation, statusValidation, dueDateValidation } = require("./utils");
 
 
 // User input function for adding a new task
@@ -7,6 +7,7 @@ const addTaskUserInput = async (id) => {
     const title = await titleValidation(rl);
     const desc = await rl.question("Enter Description: ");
     const priority = await priorityValidation(rl);
+    const status = await statusValidation(rl);
     const dueDate = await dueDateValidation(rl);
 
     const data = {
@@ -14,6 +15,7 @@ const addTaskUserInput = async (id) => {
         "title": title, 
         "description": desc,
         "priority": priority,
+        "status": status,
         "dueDate": dueDate
     };
     console.log('\n');
@@ -99,7 +101,7 @@ exports.viewTasks = async (filePath, mainMenu) => {
 };
 
 
-// Delet task by ID
+// Delete task by ID
 exports.deleteTask = async (filePath, mainMenu) => {
     try {
         const taskId = (await rl.question("Enter Task ID: ")).trim();
@@ -114,7 +116,7 @@ exports.deleteTask = async (filePath, mainMenu) => {
             // Delete the task from the list
             const filteredItems = taskItems.filter(item => {
                 if (item.id == taskId.trim()) {
-                    console.log(item.id, typeof(item.id), item.title);
+                    console.log("Task deleted successfully!");
                     return false;
                 }
                 return true;
