@@ -73,7 +73,13 @@ exports.statusValidation = async (rl) => {
                 console.log("Invalid status! Please insert Pending/In Progress/Completed");
                 continue; 
             }
-            return status;
+            // Making the status-string capitalize by mapping key-value pair
+            const status_string_capitalized = {
+                'pending': 'Pending',
+                'in progress': 'In Progress',
+                'completed': 'Completed',
+            };
+            return status_string_capitalized[status];
         }
     }
     catch (err) {
