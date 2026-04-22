@@ -70,7 +70,7 @@ const yieldTasksToTerminal = (itemsArray, priority) => {
     if (tasks.length > 0) {
         for (let i=0; i<tasks.length; i++) {
             // console.log(i+1, '.', tasks[i]);
-            console.log(`${i+1}. [${tasks[i].id}] ${tasks[i].title} | ${tasks[i].priority} | Due: ${tasks[i].dueDate}`);
+            console.log(`${i+1}. [${tasks[i].id}] ${tasks[i].title} | ${tasks[i].status} | Due: ${tasks[i].dueDate}`);
         }
     } 
     else {
