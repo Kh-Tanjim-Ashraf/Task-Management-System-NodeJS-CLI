@@ -105,3 +105,29 @@ exports.dueDateValidation = async (rl) => {
         console.log(err);
     }
 };
+
+
+exports.taskStatusValidator = async (rl) => {
+    try {
+        // Display options for modifying task status
+        console.log("Select from the following task status:");
+        console.log("1. Pending");
+        console.log("2. In Progress");
+        console.log("3. Completed");
+
+        while (true) {
+            const option = (await rl.question("Enter number (1-3): ")).trim();
+            const valid_options = {1: "Pending", 2: "In Progress", 3: "Completed"};
+            // Keep sending the loop back for condition evaluation, so that the loop continuously prompt the user for a valid input
+            // Check among the keys of 'valid_options' dict 
+            if (!(option in valid_options)) {
+                console.log("Invalid input! Please select from 1-3");
+                continue;
+            }
+            return valid_options[option];
+        }
+    }
+    catch (err) {
+        console.log(err);
+    }
+};

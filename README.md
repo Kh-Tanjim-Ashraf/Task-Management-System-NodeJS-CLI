@@ -30,8 +30,8 @@ This app will take user input through command-line interface. The data will be s
 8. ☑ View all tasks with proper numbering, formatted output. <br/>
    8.1 ☑ Later, grouped tasks by Priority (High → Medium → Low).
 9. ☑ Delete a task by using ID. Before deletion, prompt user for confirmation.
-10. Udate task status. A task will have any one of the status: Pending, In Progress, Completed <br/>
-    10.1 Previously, there was no task-status field in task object. Thus, I took necessary steps to include this field. <br/>
+10. ☑ Udate task status. A task will have any one of the status: Pending, In Progress, Completed <br/>
+    10.1 ☑ Previously, there was no task-status field in task object. Thus, I took necessary steps to include this field. <br/>
     10.1.1 ☑ Add a task-status-input field in the `addTask()` function, including status-input-validator `statusValidation()` function. Now while adding a new task items, a user must insert status to successfully add a new task. <br/>
     10.1.2 ☑ Instead of showing priority & task info in the same line, show task status.
 
@@ -40,4 +40,4 @@ This app will take user input through command-line interface. The data will be s
     > New: [101] Fix Login Bug | pending | Due: 2026-04-15
 
     10.1.3 ☑ Use the spilt-map-join technique to return title-formatted value as status-string back to `addTask()` function as task-status-input. <br/>
-    10.2. Search task by ID (_similar to deletion method_), show the task-detail in the terminal. Finally, prompt the user to change task status from showed options.
+    10.2. ☑ Search task by ID (_similar to deletion method_), show the task-detail in the terminal. Finally, prompt the user to change task status from the showed options (Impleted task-status-option-validator function. So that the user will have the option to choose from only the valid input for that task-status).

@@ -1,5 +1,6 @@
 const fs = require("fs").promises;
-const { programGreet, rl, titleValidation, priorityValidation, statusValidation, dueDateValidation } = require("./utils");
+const { parse } = require("path");
+const { programGreet, rl, titleValidation, priorityValidation, statusValidation, dueDateValidation, taskStatusValidator } = require("./utils");
 
 
 // User input function for adding a new task
@@ -153,9 +154,37 @@ exports.updateTaskStatus = async (filePath, mainMenu) => {
         const data = await fs.readFile(filePath, 'utf-8');
         const parsedData = JSON.parse(data);
 
-        console.log("taskId: ", taskId);
-        console.log("parsedData: ", parsedData);
+        // console.log("taskId: ", taskId);
+        // console.log("parsedData: ", parsedData);
 
+        // Check & show data in the terminal if the task exist in the 'tasks.json' file, otherwise, display a not found msg.
+        const searchedTask = parsedData.filter(task => task.id == taskId);
+        
+        // If searched task array is empty, then display that no task is found.
+        if (searchedTask.length > 0) {
+            console.log("\n");
+            console.log("Searched result: ", searchedTask[0]);
+            console.log("\n");
+
+            // Provide options for changing task status
+            const modifiedStatus = await taskStatusValidator(rl);
+            console.log("Modified Status:", modifiedStatus);
+
+            // Change the status of the specified task
+            const modifiedArray = parsedData.map(item => {
+                if (item.id == taskId) {
+                    item.status = modifiedStatus
+                }
+                return item;
+            });
+            
+            // Write back to modified data to tasks.json file
+            await fs.writeFile(filePath, JSON.stringify(modifiedArray));
+        }
+        else {
+            console.log(`No task with id ${taskId} found!`);
+        }        
+        
         // Back to program's main menu
         programGreet();
         mainMenu();
