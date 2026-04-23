@@ -67,19 +67,17 @@ exports.statusValidation = async (rl) => {
         const status_options = ["pending", "in progress", "completed"];
         
         while (true) {
-            const status = (await rl.question("Enter Task Status (Pending/In Progress)/Completed): ")).trim();
+            const status = (await rl.question("Enter Task Status (Pending/In Progress)/Completed): ")).trim().toLowerCase();
             // Catch the input which are not valid, so that the loop can return back to condition evaluation so that it can ask the user again to input a valid status string. 
             if (!status_options.includes(status)) {
                 console.log("Invalid status! Please insert Pending/In Progress/Completed");
                 continue; 
             }
-            // Making the status-string capitalize by mapping key-value pair
-            const status_string_capitalized = {
-                'pending': 'Pending',
-                'in progress': 'In Progress',
-                'completed': 'Completed',
-            };
-            return status_string_capitalized[status];
+            // Make the task-status-string capitalize; especially for the "in progress" status.
+            const statusCapitalize = status.split(" ")
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(" ");
+            return statusCapitalize;
         }
     }
     catch (err) {

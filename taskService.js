@@ -141,3 +141,26 @@ exports.deleteTask = async (filePath, mainMenu) => {
         console.log(err);
     }
 };
+
+
+// Update Task Status
+exports.updateTaskStatus = async (filePath, mainMenu) => {
+    try {
+        // Prompt user for task-id
+        const taskId = (await rl.question("Enter Task Id: ")).trim();
+        
+        // Read the JSON file
+        const data = await fs.readFile(filePath, 'utf-8');
+        const parsedData = JSON.parse(data);
+
+        console.log("taskId: ", taskId);
+        console.log("parsedData: ", parsedData);
+
+        // Back to program's main menu
+        programGreet();
+        mainMenu();
+    }
+    catch (err) {
+        console.log(err);
+    }
+};
